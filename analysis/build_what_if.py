@@ -11,6 +11,7 @@ High end = high reach x high end of the model range.
 The three fixes overlap (a ticket can have more than one problem), so do not add them up.
 """
 import json
+from datetime import datetime
 from pathlib import Path
 
 import matplotlib
@@ -105,6 +106,8 @@ ws.column_dimensions["B"].width = 58
 for col in "CDEFGHIJKLM":
     ws.column_dimensions[col].width = 14
 ws.row_dimensions[HR].height = 48
+wb.properties.creator = "service-desk-analytics"
+wb.properties.created = wb.properties.modified = datetime(2026, 1, 1)  # fixed, so reruns give the same file
 wb.save(ROOT / "reports" / "what_if_fixes.xlsx")
 
 out = pd.DataFrame(python_rows).sort_values("avoided_central", ascending=False)
