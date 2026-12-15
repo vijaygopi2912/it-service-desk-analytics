@@ -1,0 +1,12 @@
+# full dataset (download with scripts/download_full_data.py)
+data/raw/
+# build outputs
+*.duckdb
+*.duckdb.wal
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+__pycache__/
+.venv/
+dbt/.user.yml

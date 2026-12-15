@@ -1,0 +1,14 @@
+measure,estimate,ci_low,ci_high
+adj_rate_handovers_0,0.293634,0.274342,0.31203
+adj_rate_handovers_1,0.368078,0.349997,0.390842
+adj_rate_handovers_2,0.423598,0.385176,0.464128
+adj_rate_handovers_3+,0.536045,0.496864,0.574735
+adj_rate_ever_awaiting_user_no,0.297045,0.283237,0.311982
+adj_rate_ever_awaiting_user_yes,0.563096,0.533941,0.593856
+adj_rate_waited_over_day_in_new_no,0.314828,0.29978,0.327475
+adj_rate_waited_over_day_in_new_yes,0.497818,0.473343,0.527455
+adj_rate_was_reopened_no,0.35641,0.342294,0.369431
+adj_rate_was_reopened_yes,0.631465,0.498266,0.770061
+fix_handovers_reduction,0.141871,0.117063,0.171422
+fix_waiting_on_user_reduction,0.285304,0.251761,0.31639
+fix_slow_pickup_reduction,0.20655,0.176724,0.239643

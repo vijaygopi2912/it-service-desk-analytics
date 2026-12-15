@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: mart_missed_by_segment
+    description: "Missed-deadline rate by driver (priority, category, team, handovers, reopened, waited on user)."
+    columns:
+      - name: missed_rate
+        description: "missed / incidents."
+        data_tests: [not_null, non_negative]
+      - name: incidents
+        data_tests: [not_null, non_negative]
+  - name: mart_state_time
+    description: "Hours before resolution, by state and by whether the deadline was met."
+    columns:
+      - name: total_hours
+        data_tests: [not_null, non_negative]
+  - name: mart_monthly
+    description: "Monthly volume and missed-deadline rate."
+    columns:
+      - name: opened_month
+        data_tests: [not_null]

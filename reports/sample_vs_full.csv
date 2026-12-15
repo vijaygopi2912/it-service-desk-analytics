@@ -1,0 +1,11 @@
+measure,full data,sample,difference
+event rows,141712.0,28621.0,-113091.0
+incidents,24918.0,5000.0,-19918.0
+incidents in scope (Moderate + Low),24240.0,4880.0,-19360.0
+events per incident,5.6871,5.7242,0.0371
+missed deadline rate (final made_sla = false),0.3658,0.3742,0.0084
+share priority 3 - Moderate,0.9417,0.949,0.0073
+share with 2+ handovers,0.2059,0.2076,0.0017
+share reopened,0.011,0.0104,-0.0006
+share missing resolved_at,0.0624,0.0644,0.002
+share ever in Awaiting User Info,0.2196,0.216,-0.0036

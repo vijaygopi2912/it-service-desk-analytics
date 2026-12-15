@@ -1,0 +1,118 @@
+dimension,segment,incidents,missed,missed_rate,ci_low,ci_high,small_group
+Handovers,0,2631,546,0.207526,0.192462,0.223443,False
+Handovers,1,1245,530,0.425703,0.398507,0.453355,False
+Handovers,2,437,257,0.588101,0.541383,0.633283,False
+Handovers,3+,567,419,0.738977,0.701305,0.773433,False
+Reopened,Not reopened,4829,1712,0.354525,0.341153,0.368128,False
+Reopened,Reopened,51,40,0.784314,0.653736,0.875061,False
+Waited on user,Never waited on user,3820,1014,0.265445,0.251683,0.279678,False
+Waited on user,Waited on user,1060,738,0.696226,0.667874,0.723162,False
+Over a day in New,Over a day in New,1044,714,0.683908,0.655074,0.711394,False
+Over a day in New,Under a day in New,3836,1038,0.270594,0.25677,0.284878,False
+Category,Category 10,1,0,0.0,0.0,0.793451,True
+Category,Category 13,27,8,0.296296,0.15853,0.484807,True
+Category,Category 14,1,0,0.0,0.0,0.793451,True
+Category,Category 17,11,5,0.454545,0.212713,0.719908,True
+Category,Category 19,46,22,0.478261,0.341247,0.618626,False
+Category,Category 20,213,43,0.201878,0.153473,0.260846,False
+Category,Category 21,1,0,0.0,0.0,0.793451,True
+Category,Category 22,11,10,0.909091,0.622642,0.983768,True
+Category,Category 23,190,89,0.468421,0.398797,0.539297,False
+Category,Category 24,137,73,0.532847,0.449549,0.614353,False
+Category,Category 26,673,208,0.309064,0.275317,0.344978,False
+Category,Category 28,96,21,0.21875,0.147763,0.311379,False
+Category,Category 31,5,3,0.6,0.230724,0.882379,True
+Category,Category 32,308,90,0.292208,0.244227,0.345308,False
+Category,Category 33,5,5,1.0,0.565518,1.0,True
+Category,Category 34,111,75,0.675676,0.583981,0.755617,False
+Category,Category 35,97,9,0.092784,0.049583,0.167009,False
+Category,Category 37,220,81,0.368182,0.30722,0.433668,False
+Category,Category 38,7,2,0.285714,0.082219,0.641066,True
+Category,Category 40,84,52,0.619048,0.512154,0.715529,False
+Category,Category 42,696,120,0.172414,0.146168,0.202256,False
+Category,Category 43,29,11,0.37931,0.22688,0.559975,True
+Category,Category 44,56,27,0.482143,0.356682,0.609896,False
+Category,Category 45,110,88,0.8,0.715705,0.864049,False
+Category,Category 46,489,242,0.494888,0.450786,0.539068,False
+Category,Category 47,3,2,0.666667,0.20766,0.938508,True
+Category,Category 5,2,0,0.0,0.0,0.65762,True
+Category,Category 50,3,0,0.0,0.0,0.561497,True
+Category,Category 51,108,21,0.194444,0.130844,0.279035,False
+Category,Category 52,2,0,0.0,0.0,0.65762,True
+Category,Category 53,491,182,0.370672,0.329109,0.414243,False
+Category,Category 54,4,0,0.0,0.0,0.489891,True
+Category,Category 55,27,23,0.851852,0.675213,0.940841,True
+Category,Category 56,6,2,0.333333,0.096771,0.700007,True
+Category,Category 57,200,68,0.34,0.277915,0.408115,False
+Category,Category 58,1,0,0.0,0.0,0.793451,True
+Category,Category 59,1,0,0.0,0.0,0.793451,True
+Category,Category 6,1,0,0.0,0.0,0.793451,True
+Category,Category 61,154,71,0.461039,0.384216,0.539758,False
+Category,Category 63,3,0,0.0,0.0,0.561497,True
+Category,Category 7,9,7,0.777778,0.452589,0.936775,True
+Category,Category 8,9,5,0.555556,0.266651,0.811221,True
+Category,Category 9,231,87,0.376623,0.316638,0.440646,False
+Category,Unknown,1,0,0.0,0.0,0.793451,True
+Team,Group 10,79,58,0.734177,0.62757,0.819067,False
+Team,Group 12,27,21,0.777778,0.592431,0.893928,True
+Team,Group 13,6,4,0.666667,0.299993,0.903229,True
+Team,Group 14,1,1,1.0,0.206549,1.0,True
+Team,Group 15,11,11,1.0,0.741167,1.0,True
+Team,Group 17,1,1,1.0,0.206549,1.0,True
+Team,Group 18,1,1,1.0,0.206549,1.0,True
+Team,Group 19,9,0,0.0,0.0,0.299145,True
+Team,Group 2,2,0,0.0,0.0,0.65762,True
+Team,Group 20,75,39,0.52,0.408742,0.629309,False
+Team,Group 21,12,11,0.916667,0.64612,0.985135,True
+Team,Group 22,48,26,0.541667,0.402911,0.674248,False
+Team,Group 23,164,73,0.445122,0.371182,0.521574,False
+Team,Group 24,227,73,0.321586,0.264228,0.384882,False
+Team,Group 25,260,147,0.565385,0.504611,0.624254,False
+Team,Group 26,4,3,0.75,0.300642,0.954413,True
+Team,Group 27,106,46,0.433962,0.343557,0.528986,False
+Team,Group 28,107,56,0.523364,0.429571,0.615539,False
+Team,Group 29,42,28,0.666667,0.515525,0.789875,False
+Team,Group 3,17,14,0.823529,0.589705,0.938089,True
+Team,Group 30,57,18,0.315789,0.210043,0.444798,False
+Team,Group 31,28,22,0.785714,0.604614,0.897875,True
+Team,Group 32,1,1,1.0,0.206549,1.0,True
+Team,Group 33,36,21,0.583333,0.422003,0.728594,False
+Team,Group 34,15,5,0.333333,0.151763,0.582865,True
+Team,Group 35,3,3,1.0,0.438503,1.0,True
+Team,Group 36,1,0,0.0,0.0,0.793451,True
+Team,Group 37,35,23,0.657143,0.491519,0.791683,False
+Team,Group 39,242,75,0.309917,0.255002,0.370773,False
+Team,Group 43,2,0,0.0,0.0,0.65762,True
+Team,Group 44,2,0,0.0,0.0,0.65762,True
+Team,Group 46,27,5,0.185185,0.081807,0.366987,True
+Team,Group 47,5,2,0.4,0.117621,0.769276,True
+Team,Group 48,32,16,0.5,0.336309,0.663691,False
+Team,Group 49,23,7,0.304348,0.15604,0.508658,True
+Team,Group 5,23,11,0.478261,0.292372,0.670373,True
+Team,Group 50,15,11,0.733333,0.480496,0.891025,True
+Team,Group 51,8,3,0.375,0.136844,0.694258,True
+Team,Group 53,14,7,0.5,0.267992,0.732008,True
+Team,Group 54,29,17,0.586207,0.407378,0.744868,True
+Team,Group 55,66,23,0.348485,0.244759,0.468878,False
+Team,Group 56,29,8,0.275862,0.146988,0.457171,True
+Team,Group 57,65,44,0.676923,0.55614,0.777961,False
+Team,Group 58,31,11,0.354839,0.211167,0.53052,False
+Team,Group 59,11,5,0.454545,0.212713,0.719908,True
+Team,Group 6,49,29,0.591837,0.452473,0.717848,False
+Team,Group 60,7,1,0.142857,0.02568,0.513128,True
+Team,Group 61,10,9,0.9,0.59585,0.982124,True
+Team,Group 62,5,1,0.2,0.036224,0.624465,True
+Team,Group 63,2,2,1.0,0.34238,1.0,True
+Team,Group 64,120,9,0.075,0.039957,0.136409,False
+Team,Group 65,70,31,0.442857,0.332495,0.559164,False
+Team,Group 66,64,43,0.671875,0.549991,0.774294,False
+Team,Group 68,12,8,0.666667,0.390622,0.86188,True
+Team,Group 69,13,1,0.076923,0.01371,0.33314,True
+Team,Group 70,1829,298,0.162931,0.146715,0.180559,False
+Team,Group 72,70,37,0.528571,0.413219,0.640951,False
+Team,Group 73,107,42,0.392523,0.305266,0.487231,False
+Team,Group 74,26,13,0.5,0.320606,0.679394,True
+Team,Group 75,10,10,1.0,0.722467,1.0,True
+Team,Group 76,44,27,0.613636,0.466236,0.742788,False
+Team,Group 9,21,21,1.0,0.845361,1.0,True
+Team,Unknown,422,219,0.518957,0.471331,0.566242,False

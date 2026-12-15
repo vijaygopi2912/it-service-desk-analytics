@@ -1,0 +1,205 @@
+{
+  "incidents_all": 5000,
+  "missed_rate_all": 0.3742,
+  "priority": {
+    "1 - Critical": {
+      "incidents": 49,
+      "missed_rate": 0.979592
+    },
+    "2 - High": {
+      "incidents": 71,
+      "missed_rate": 1.0
+    },
+    "3 - Moderate": {
+      "incidents": 4745,
+      "missed_rate": 0.364594
+    },
+    "4 - Low": {
+      "incidents": 135,
+      "missed_rate": 0.162963
+    }
+  },
+  "incidents_in_scope": 4880,
+  "share_in_scope": 0.976,
+  "missed_in_scope": 1752,
+  "missed_rate_in_scope": 0.359016,
+  "median_hours_to_resolve_met": 1.4,
+  "median_hours_to_resolve_missed": 209.766667,
+  "raw::Handovers::0": {
+    "incidents": 2631,
+    "missed_rate": 0.207526,
+    "ci_low": 0.192462,
+    "ci_high": 0.223443
+  },
+  "raw::Handovers::1": {
+    "incidents": 1245,
+    "missed_rate": 0.425703,
+    "ci_low": 0.398507,
+    "ci_high": 0.453355
+  },
+  "raw::Handovers::2": {
+    "incidents": 437,
+    "missed_rate": 0.588101,
+    "ci_low": 0.541383,
+    "ci_high": 0.633283
+  },
+  "raw::Handovers::3+": {
+    "incidents": 567,
+    "missed_rate": 0.738977,
+    "ci_low": 0.701305,
+    "ci_high": 0.773433
+  },
+  "raw::Reopened::Not reopened": {
+    "incidents": 4829,
+    "missed_rate": 0.354525,
+    "ci_low": 0.341153,
+    "ci_high": 0.368128
+  },
+  "raw::Reopened::Reopened": {
+    "incidents": 51,
+    "missed_rate": 0.784314,
+    "ci_low": 0.653736,
+    "ci_high": 0.875061
+  },
+  "raw::Waited on user::Never waited on user": {
+    "incidents": 3820,
+    "missed_rate": 0.265445,
+    "ci_low": 0.251683,
+    "ci_high": 0.279678
+  },
+  "raw::Waited on user::Waited on user": {
+    "incidents": 1060,
+    "missed_rate": 0.696226,
+    "ci_low": 0.667874,
+    "ci_high": 0.723162
+  },
+  "raw::Over a day in New::Over a day in New": {
+    "incidents": 1044,
+    "missed_rate": 0.683908,
+    "ci_low": 0.655074,
+    "ci_high": 0.711394
+  },
+  "raw::Over a day in New::Under a day in New": {
+    "incidents": 3836,
+    "missed_rate": 0.270594,
+    "ci_low": 0.25677,
+    "ci_high": 0.284878
+  },
+  "teams_with_100_plus": 10,
+  "team_rate_range_100_plus": [
+    0.075,
+    0.565385
+  ],
+  "share_no_team_recorded": 0.086475,
+  "share_of_missed_hours_by_state": {
+    "Active": 0.356995,
+    "Awaiting User Info": 0.281387,
+    "New": 0.267139,
+    "Awaiting Vendor": 0.068176,
+    "Awaiting Problem": 0.018266,
+    "Awaiting Evidence": 0.007858,
+    "Unknown": 0.000179
+  },
+  "share_of_missed_hours_not_active": 0.643005,
+  "hours_before_resolution_missed_total": 803975.766667,
+  "hours_before_resolution_met_total": 49924.266667,
+  "model_n": 4880,
+  "model_pseudo_r2": 0.403541,
+  "bootstrap_reps_used": 300,
+  "adjusted": {
+    "adj_rate_handovers_0": {
+      "estimate": 0.293634,
+      "ci_low": 0.274342,
+      "ci_high": 0.31203
+    },
+    "adj_rate_handovers_1": {
+      "estimate": 0.368078,
+      "ci_low": 0.349997,
+      "ci_high": 0.390842
+    },
+    "adj_rate_handovers_2": {
+      "estimate": 0.423598,
+      "ci_low": 0.385176,
+      "ci_high": 0.464128
+    },
+    "adj_rate_handovers_3+": {
+      "estimate": 0.536045,
+      "ci_low": 0.496864,
+      "ci_high": 0.574735
+    },
+    "adj_rate_ever_awaiting_user_no": {
+      "estimate": 0.297045,
+      "ci_low": 0.283237,
+      "ci_high": 0.311982
+    },
+    "adj_rate_ever_awaiting_user_yes": {
+      "estimate": 0.563096,
+      "ci_low": 0.533941,
+      "ci_high": 0.593856
+    },
+    "adj_rate_waited_over_day_in_new_no": {
+      "estimate": 0.314828,
+      "ci_low": 0.29978,
+      "ci_high": 0.327475
+    },
+    "adj_rate_waited_over_day_in_new_yes": {
+      "estimate": 0.497818,
+      "ci_low": 0.473343,
+      "ci_high": 0.527455
+    },
+    "adj_rate_was_reopened_no": {
+      "estimate": 0.35641,
+      "ci_low": 0.342294,
+      "ci_high": 0.369431
+    },
+    "adj_rate_was_reopened_yes": {
+      "estimate": 0.631465,
+      "ci_low": 0.498266,
+      "ci_high": 0.770061
+    },
+    "fix_handovers_reduction": {
+      "estimate": 0.141871,
+      "ci_low": 0.117063,
+      "ci_high": 0.171422
+    },
+    "fix_waiting_on_user_reduction": {
+      "estimate": 0.285304,
+      "ci_low": 0.251761,
+      "ci_high": 0.31639
+    },
+    "fix_slow_pickup_reduction": {
+      "estimate": 0.20655,
+      "ci_low": 0.176724,
+      "ci_high": 0.239643
+    }
+  },
+  "full_data_in_scope_incidents": 24240,
+  "fix_inputs": {
+    "handovers": {
+      "name": "Route tickets to the right team first time",
+      "affected_in_sample": 2249,
+      "affected_full_data": 11171,
+      "reduction_low": 0.117063,
+      "reduction_mid": 0.141871,
+      "reduction_high": 0.171422
+    },
+    "waiting_on_user": {
+      "name": "Chase missing user information faster",
+      "affected_in_sample": 1060,
+      "affected_full_data": 5265,
+      "reduction_low": 0.251761,
+      "reduction_mid": 0.285304,
+      "reduction_high": 0.31639
+    },
+    "slow_pickup": {
+      "name": "Pick up new tickets within a day",
+      "affected_in_sample": 1044,
+      "affected_full_data": 5186,
+      "reduction_low": 0.176724,
+      "reduction_mid": 0.20655,
+      "reduction_high": 0.239643
+    }
+  },
+  "share_with_any_problem": 0.572951,
+  "share_missed_with_any_problem": 0.872717
+}

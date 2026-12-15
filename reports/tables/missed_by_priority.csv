@@ -1,0 +1,5 @@
+dimension,segment,incidents,missed,missed_rate,ci_low,ci_high,small_group
+Priority,1 - Critical,49,48,0.979592,0.893065,0.996388,False
+Priority,2 - High,71,71,1.0,0.948672,1.0,False
+Priority,3 - Moderate,4745,1730,0.364594,0.351014,0.378394,False
+Priority,4 - Low,135,22,0.162963,0.110151,0.234425,False

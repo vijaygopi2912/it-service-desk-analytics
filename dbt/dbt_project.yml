@@ -1,0 +1,29 @@
+name: service_desk
+version: "1.0.0"
+config-version: 2
+profile: service_desk
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "logs"]
+
+vars:
+  # Path is relative to this dbt/ folder. Point it at ../data/raw/incident_event_log.csv for the full data.
+  raw_events_path: "../data/sample/incident_events_sample.csv.gz"
+  # Priorities where made_sla behaves like a resolution deadline (see docs/data-decisions.md).
+  in_scope_priorities: ["3 - Moderate", "4 - Low"]
+
+models:
+  service_desk:
+    staging:
+      # a table, not a view: a view would keep the relative CSV path and break outside the dbt folder
+      +materialized: table
+    core:
+      +materialized: table
+    marts:
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false
