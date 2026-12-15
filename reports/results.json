@@ -104,73 +104,73 @@
   "hours_before_resolution_missed_total": 803975.766667,
   "hours_before_resolution_met_total": 49924.266667,
   "model_n": 4880,
-  "model_pseudo_r2": 0.358221,
+  "model_pseudo_r2": 0.403541,
   "bootstrap_reps_used": 300,
   "adjusted": {
     "adj_rate_handovers_0": {
-      "estimate": 0.283492,
-      "ci_low": 0.265347,
-      "ci_high": 0.302277
+      "estimate": 0.293634,
+      "ci_low": 0.274342,
+      "ci_high": 0.31203
     },
     "adj_rate_handovers_1": {
-      "estimate": 0.374857,
-      "ci_low": 0.355861,
-      "ci_high": 0.398733
+      "estimate": 0.368078,
+      "ci_low": 0.349997,
+      "ci_high": 0.390842
     },
     "adj_rate_handovers_2": {
-      "estimate": 0.4445,
-      "ci_low": 0.40607,
-      "ci_high": 0.489194
+      "estimate": 0.423598,
+      "ci_low": 0.385176,
+      "ci_high": 0.464128
     },
     "adj_rate_handovers_3+": {
-      "estimate": 0.550192,
-      "ci_low": 0.508455,
-      "ci_high": 0.595562
+      "estimate": 0.536045,
+      "ci_low": 0.496864,
+      "ci_high": 0.574735
     },
     "adj_rate_ever_awaiting_user_no": {
-      "estimate": 0.293202,
-      "ci_low": 0.280603,
-      "ci_high": 0.307842
+      "estimate": 0.297045,
+      "ci_low": 0.283237,
+      "ci_high": 0.311982
     },
     "adj_rate_ever_awaiting_user_yes": {
-      "estimate": 0.57823,
-      "ci_low": 0.547341,
-      "ci_high": 0.608465
+      "estimate": 0.563096,
+      "ci_low": 0.533941,
+      "ci_high": 0.593856
     },
     "adj_rate_waited_over_day_in_new_no": {
-      "estimate": 0.316977,
-      "ci_low": 0.301109,
-      "ci_high": 0.330137
+      "estimate": 0.314828,
+      "ci_low": 0.29978,
+      "ci_high": 0.327475
     },
     "adj_rate_waited_over_day_in_new_yes": {
-      "estimate": 0.492204,
-      "ci_low": 0.467286,
-      "ci_high": 0.521158
+      "estimate": 0.497818,
+      "ci_low": 0.473343,
+      "ci_high": 0.527455
     },
     "adj_rate_was_reopened_no": {
-      "estimate": 0.356371,
-      "ci_low": 0.342348,
-      "ci_high": 0.369405
+      "estimate": 0.35641,
+      "ci_low": 0.342294,
+      "ci_high": 0.369431
     },
     "adj_rate_was_reopened_yes": {
-      "estimate": 0.633973,
-      "ci_low": 0.498657,
-      "ci_high": 0.780511
+      "estimate": 0.631465,
+      "ci_low": 0.498266,
+      "ci_high": 0.770061
     },
     "fix_handovers_reduction": {
-      "estimate": 0.163877,
-      "ci_low": 0.137151,
-      "ci_high": 0.190737
+      "estimate": 0.141871,
+      "ci_low": 0.117063,
+      "ci_high": 0.171422
     },
     "fix_waiting_on_user_reduction": {
-      "estimate": 0.302993,
-      "ci_low": 0.272747,
-      "ci_high": 0.337218
+      "estimate": 0.285304,
+      "ci_low": 0.251761,
+      "ci_high": 0.31639
     },
     "fix_slow_pickup_reduction": {
-      "estimate": 0.196506,
-      "ci_low": 0.167335,
-      "ci_high": 0.229046
+      "estimate": 0.20655,
+      "ci_low": 0.176724,
+      "ci_high": 0.239643
     }
   },
   "full_data_in_scope_incidents": 24240,
@@ -179,25 +179,25 @@
       "name": "Route tickets to the right team first time",
       "affected_in_sample": 2249,
       "affected_full_data": 11171,
-      "reduction_low": 0.137151,
-      "reduction_mid": 0.163877,
-      "reduction_high": 0.190737
+      "reduction_low": 0.117063,
+      "reduction_mid": 0.141871,
+      "reduction_high": 0.171422
     },
     "waiting_on_user": {
       "name": "Chase missing user information faster",
       "affected_in_sample": 1060,
       "affected_full_data": 5265,
-      "reduction_low": 0.272747,
-      "reduction_mid": 0.302993,
-      "reduction_high": 0.337218
+      "reduction_low": 0.251761,
+      "reduction_mid": 0.285304,
+      "reduction_high": 0.31639
     },
     "slow_pickup": {
       "name": "Pick up new tickets within a day",
       "affected_in_sample": 1044,
       "affected_full_data": 5186,
-      "reduction_low": 0.167335,
-      "reduction_mid": 0.196506,
-      "reduction_high": 0.229046
+      "reduction_low": 0.176724,
+      "reduction_mid": 0.20655,
+      "reduction_high": 0.239643
     }
   },
   "share_with_any_problem": 0.572951,

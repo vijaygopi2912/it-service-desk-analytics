@@ -138,5 +138,16 @@ section("7. Gap between resolved and closed",
 select round(date_diff('minute', resolved_ts, closed_ts) / 1440.0, 2) as days_resolved_to_closed, count(*) as incidents
 from final where resolved_ts is not null group by 1 order by 2 desc limit 5""")
 
+section("8. Tickets by month opened",
+        "Almost all tickets were opened March-May 2016, so the log is about 3 months of tickets, not a year. "
+        "March misses far more often than April and May; the cause isn't in the data, so the model controls for month.", """
+select strftime(date_trunc('month', opened_ts), '%Y-%m') as month_opened,
+       count(*) as incidents,
+       round(count(*) * 1.0 / sum(count(*)) over (), 3) as share_of_incidents,
+       round(avg((made_sla = 'false')::int) filter (where priority in ('3 - Moderate', '4 - Low')), 3) as share_false_moderate_low,
+       round(median(date_diff('minute', opened_ts, resolved_ts) / 60.0)
+             filter (where priority in ('3 - Moderate', '4 - Low')), 1) as median_hours_to_resolve_moderate_low
+from final group by 1 order by 1""")
+
 OUT.write_text("\n".join(lines))
 print(f"Wrote {OUT}")

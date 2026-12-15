@@ -40,6 +40,7 @@ tickets only** (97.6% of the sample). Critical/High rates are reported, not mode
 | Ordering ties | 5 incidents have two events with the same `sys_mod_count` | Order events by time, then `sys_mod_count`. |
 | Odd state `-100` | 5 rows in 2 incidents | Relabel as `Unknown`. |
 | Resolved to Closed gap | Most close ~5.0 days after resolving | Auto-close rule: stop the clock at resolution. |
+| Month opened | 98% opened March-May 2016. Moderate/Low miss rate: March 59.1%, April 21.0%, May 20.4% | Treat the log as ~3 months. Control for month in the model; cause of the March gap unknown. |
 
 ## 3. Sampling
 
@@ -59,12 +60,12 @@ The full file is 44 MB. The repo carries a sample so it stays small and runs any
 | Share missing `resolved_at` | 6.2% | 6.4% |
 | Share ever waiting on user | 22.0% | 21.6% |
 
-All within one percentage point. Per-year figures in the what-if are scaled from the sample to the
-full data's 24,240 in-scope incidents (about one year of tickets).
+All within one percentage point. What-if counts are scaled from the sample to the full data's
+24,240 in-scope incidents. That is about 3 months of tickets, not a year (see "Month opened" in the table below).
 
 ## 4. "Linked to", not "caused by"
 
 This is historical data with no experiment. A ticket with many handovers may simply be a harder
-ticket. The adjusted model compares like with like on priority, team, category and the other
+ticket. The adjusted model compares like with like on priority, team, category, month and the other
 problems, which removes some of that, but not all (e.g. ticket difficulty isn't recorded).
 So we say "linked to", give ranges, and suggest a pilot to confirm.

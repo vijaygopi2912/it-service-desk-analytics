@@ -63,7 +63,7 @@ def top_n(s: pd.Series, n: int = 10) -> pd.Series:
 
 
 FORMULA = ("missed_deadline ~ C(handover_band) + ever_awaiting_user + waited_over_day_in_new"
-           " + was_reopened + C(priority) + C(team) + C(cat) + knowledge_flag")
+           " + was_reopened + C(priority) + C(team) + C(cat) + C(month) + knowledge_flag")
 
 # The three things a service desk can act on, and how each is switched "off" in the what-if.
 FIXES = {
@@ -117,6 +117,10 @@ def main() -> None:
     d = inc[inc["is_in_scope_priority"]].copy()
     d["team"] = top_n(d["assignment_group"])
     d["cat"] = top_n(d["category"])
+    # month opened: March 2016 misses far more than April/May, so compare like with like on month too.
+    # 98% of tickets open in March-May 2016; the few other months are grouped.
+    d["month"] = d["opened_month"].dt.strftime("%Y-%m").where(
+        d["opened_month"].between("2016-03-01", "2016-05-01"), "other")
     res["incidents_in_scope"] = len(d)
     res["share_in_scope"] = len(d) / len(inc)
     res["missed_in_scope"] = int(d["missed_deadline"].sum())
@@ -184,7 +188,7 @@ def main() -> None:
     res["adjusted"] = eff.to_dict("index")
 
     # ---------- inputs for the what-if workbook ----------
-    # scale sample counts up to the full data (same ~12 months): full in-scope incidents / sample in-scope incidents
+    # scale sample counts up to the full log (98% of tickets opened March-May 2016): full in-scope incidents / sample in-scope incidents
     full_in_scope = int(pd.read_csv(ROOT / "reports" / "sample_vs_full.csv", index_col=0)
                         .loc["incidents in scope (Moderate + Low)", "full data"])
     scale = full_in_scope / len(d)

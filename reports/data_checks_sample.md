@@ -137,3 +137,23 @@ Most incidents close a fixed ~5 days after being resolved, which looks like an a
 |                     5.010 |     909.000 |
 |                     5.000 |     622.000 |
 |                     5.040 |     484.000 |
+
+## 8. Tickets by month opened
+
+Almost all tickets were opened March-May 2016, so the log is about 3 months of tickets, not a year. March misses far more often than April and May; the cause isn't in the data, so the model controls for month.
+
+| month_opened   |   incidents |   share_of_incidents |   share_false_moderate_low |   median_hours_to_resolve_moderate_low |
+|:---------------|------------:|---------------------:|---------------------------:|---------------------------------------:|
+| 2016-02        |          43 |                0.009 |                      0.375 |                                 67.400 |
+| 2016-03        |        1804 |                0.361 |                      0.605 |                                 71.800 |
+| 2016-04        |        1577 |                0.315 |                      0.219 |                                  4.900 |
+| 2016-05        |        1524 |                0.305 |                      0.210 |                                  4.300 |
+| 2016-06        |           2 |                0.000 |                      0.500 |                               2668.800 |
+| 2016-07        |           3 |                0.001 |                      0.000 |                                 18.300 |
+| 2016-08        |           1 |                0.000 |                      1.000 |                               1590.300 |
+| 2016-09        |           3 |                0.001 |                      1.000 |                                742.500 |
+| 2016-10        |           4 |                0.001 |                      0.750 |                               1259.000 |
+| 2016-11        |           3 |                0.001 |                      0.000 |                                  0.400 |
+| 2016-12        |           8 |                0.002 |                      0.500 |                                106.800 |
+| 2017-01        |          23 |                0.005 |                      0.318 |                                 27.600 |
+| 2017-02        |           5 |                0.001 |                      0.000 |                                 21.400 |

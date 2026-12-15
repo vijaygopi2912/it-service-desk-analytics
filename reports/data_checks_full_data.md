@@ -87,8 +87,8 @@ State of the first event showing `false`. Almost always the Closed event, so the
 | state_of_first_false_event   |   incidents |
 |:-----------------------------|------------:|
 | Closed                       |        9113 |
-| Active                       |           1 |
 | Resolved                     |           1 |
+| Active                       |           1 |
 
 ## 6c. made_sla against resolution time (final row)
 
@@ -139,3 +139,23 @@ Most incidents close a fixed ~5 days after being resolved, which looks like an a
 |                     5.010 |    4658.000 |
 |                     5.000 |    3004.000 |
 |                     5.040 |    2459.000 |
+
+## 8. Tickets by month opened
+
+Almost all tickets were opened March-May 2016, so the log is about 3 months of tickets, not a year. March misses far more often than April and May; the cause isn't in the data, so the model controls for month.
+
+| month_opened   |   incidents |   share_of_incidents |   share_false_moderate_low |   median_hours_to_resolve_moderate_low |
+|:---------------|------------:|---------------------:|---------------------------:|---------------------------------------:|
+| 2016-02        |         207 |                0.008 |                      0.328 |                                 53.800 |
+| 2016-03        |        8995 |                0.361 |                      0.591 |                                 70.500 |
+| 2016-04        |        7934 |                0.318 |                      0.210 |                                  3.800 |
+| 2016-05        |        7508 |                0.301 |                      0.204 |                                  2.500 |
+| 2016-06        |           5 |                0.000 |                      0.200 |                                 26.600 |
+| 2016-07        |          14 |                0.001 |                      0.214 |                                 34.800 |
+| 2016-08        |          15 |                0.001 |                      0.533 |                                145.200 |
+| 2016-09        |          12 |                0.000 |                      0.300 |                                 41.200 |
+| 2016-10        |          16 |                0.001 |                      0.563 |                                111.000 |
+| 2016-11        |          26 |                0.001 |                      0.320 |                                  1.100 |
+| 2016-12        |          37 |                0.001 |                      0.361 |                                 42.000 |
+| 2017-01        |          94 |                0.004 |                      0.384 |                                 57.100 |
+| 2017-02        |          55 |                0.002 |                      0.074 |                                  2.700 |

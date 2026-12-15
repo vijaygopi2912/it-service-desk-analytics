@@ -14,22 +14,26 @@ missed deadlines.
 ![Every handover is linked to more missed deadlines](docs/images/missed_by_handovers.png)
 
 - Each handover is linked to a higher miss rate: **21%** with none, **74%** with three or more.
-  Comparing like with like (same priority, team, category and other problems), it is still
-  **28% vs 55%**.
-- Tickets that waited on the user missed **70%** of the time vs **27%** (adjusted: **58% vs 29%**).
+  Comparing like with like (same priority, team, category, month and other problems), it is still
+  **29% vs 54%**.
+- Tickets that waited on the user missed **70%** of the time vs **27%** (adjusted: **56% vs 30%**).
 - In tickets that missed, **64%** of the time before resolution was spent outside `Active` work:
   28% waiting on the user and 27% still in `New`.
+- Tickets opened in March 2016 missed **59%** of the time, against about **21%** in April and May.
+  The data doesn't say why, so the model compares like with like on month too.
 
-### Fix first (estimated missed deadlines avoided per year, out of about 8,703)
+### Fix first (estimated missed deadlines avoided, out of about 8,703 in the log)
 
 | Rank | Fix | Range | Central |
 |---|---|---|---|
-| 1 | Route tickets to the right team first time | 383 - 1,065 | 687 |
-| 2 | Chase missing user information faster | 359 - 888 | 598 |
-| 3 | Pick up new tickets within a day | 217 - 594 | 382 |
+| 1 | Route tickets to the right team first time | 327 - 957 | 594 |
+| 2 | Chase missing user information faster | 331 - 833 | 563 |
+| 3 | Pick up new tickets within a day | 229 - 621 | 402 |
 
 Assumes a fix reaches 25-50% of the affected tickets; the drop per ticket comes from the adjusted
-model with a 95% range. Fixes overlap, so don't add them up. Live formulas:
+model with a 95% range. Fixes 1 and 2 are close: their ranges overlap almost entirely. The fixes
+overlap, so don't add them up. The log holds about 3 months of tickets (98% opened March-May 2016),
+so these counts are per 3 months, not per year. Live formulas:
 [`reports/what_if_fixes.xlsx`](reports/what_if_fixes.xlsx).
 One-page version: [`docs/business-summary.md`](docs/business-summary.md).
 
@@ -106,6 +110,10 @@ From June 2016 each month has fewer than 25 tickets, so ignore the swings in the
 
 ![Dashboard page 2: where time builds up and what to fix](docs/images/powerbi_page2.png)
 
+*This screenshot shows the fix estimates from before month was added as a control, with a "per year"
+title. The current figures are in the "Fix first" table above. To update: open the .pbix,
+Home > Refresh, retitle the chart "... avoided (about 3 months of tickets)", and retake the screenshot.*
+
 ## Repository map
 
 | Folder | What's in it |
@@ -127,9 +135,12 @@ From June 2016 each month has fewer than 25 tickets, so ignore the swings in the
 - **No staff hours or client names**, so this shows where delays build up, not how many people to hire.
 - The real SLA targets, and whether the clock pauses while waiting on users, are unknown.
 - The `knowledge` flag (UCI: "a knowledge base document was used to resolve the incident") is
-  strongly linked to missing (odds ratio 9.2). It may simply mark harder tickets, so it is used only
+  strongly linked to missing (odds ratio 3.9). It may simply mark harder tickets, so it is used only
   as a control, not as a finding.
-- "Per year" figures scale the sample to the full log, which covers about one year (Feb 2016 - Feb 2017).
+- The log is about 3 months of tickets: 98% were opened March-May 2016 (dates run to Feb 2017, but
+  later months have only a handful of tickets). What-if counts scale the sample to the full log.
+- March 2016 misses about three times as often as April and May, and the data doesn't say why
+  (a backlog, a system change?). Month is a control in the model.
 - Team, category and people are anonymised codes ("Group 70"), so fixes are about process, not names.
 
 ## Data credit

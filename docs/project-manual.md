@@ -20,7 +20,8 @@ flowchart LR
 **Say it in 60 seconds:** "In a public ServiceNow log of about 25,000 tickets, 36% of routine tickets
 missed their deadline. The misses are linked to handovers, waiting on the user, and slow pickup.
 57% of tickets have one of these, and they hold 87% of the misses. Routing right first time comes
-first: about 400 to 1,000 fewer misses a year."
+first, with chasing users faster close behind: each about 300 to 900 fewer misses over the
+three months in the data."
 
 ---
 
@@ -190,13 +191,13 @@ target.
 
 ![Gaps shrink after adjusting, but all stay large](images/raw_vs_adjusted.png)
 
-Grey = simple comparison. Blue = comparing like with like (same priority, team, category, other
-problems). The blue gaps are what we trust more.
+Grey = simple comparison. Blue = comparing like with like (same priority, team, category, month,
+other problems). The blue gaps are what we trust more.
 
 <details><summary>What model?</summary>
 
 Logistic regression on 4,880 tickets: missed (yes/no) explained by handovers, waited on user, over a
-day in New, reopened, priority, top 10 teams, top 10 categories and the knowledge flag.
+day in New, reopened, priority, top 10 teams, top 10 categories, month opened and the knowledge flag.
 Ranges come from 300 bootstrap resamples. Code: `analysis/analyse.py`.
 </details>
 
@@ -207,20 +208,21 @@ Ranges come from 300 bootstrap resamples. Code: `analysis/analyse.py`.
 ```mermaid
 flowchart LR
     P1["Handovers<br/>46% of tickets"] --> F1["1. Route right<br/>first time"]
-    P2["Waited on user<br/>+29 pts adjusted"] --> F2["2. Chase user<br/>info faster"]
+    P2["Waited on user<br/>+27 pts adjusted"] --> F2["2. Chase user<br/>info faster"]
     P3["Over a day in New<br/>+18 pts adjusted"] --> F3["3. Pick up<br/>within a day"]
     F1 & F2 & F3 --> X["📗 What-if:<br/>tickets × reach × drop in risk"]
 ```
 
-Avoided per year = tickets with the problem × share a fix reaches (25-50%) × drop in miss chance.
+Avoided = tickets in the log with the problem × share a fix reaches (25-50%) × drop in miss chance.
 
 ---
 
 ## 13. Size of each fix
 
-![Each fix could avoid a few hundred missed deadlines a year](images/fix_ranges.png)
+![Each fix could avoid a few hundred missed deadlines in about 3 months](images/fix_ranges.png)
 
-Out of about 8,703 misses a year. The fixes overlap, so don't add them up.
+Out of about 8,703 misses in the log (about 3 months of tickets). Fixes 1 and 2 are nearly level.
+The fixes overlap, so don't add them up.
 Change the assumptions in [`reports/what_if_fixes.xlsx`](../reports/what_if_fixes.xlsx).
 
 ---
@@ -233,7 +235,8 @@ Change the assumptions in [`reports/what_if_fixes.xlsx`](../reports/what_if_fixe
 | Sampling | 5,000 whole tickets, seed 42 | Random rows: would split tickets |
 | Scope | Moderate + Low | All priorities: Critical/High targets unreadable |
 | Clock stops at | Resolved | Closed: adds a fixed ~5-day auto-close wait |
-| Comparison | Adjusted model + ranges | Raw gaps only: mixes in priority, team and category |
+| Comparison | Adjusted model + ranges | Raw gaps only: mixes in priority, team, category and month |
+| Time period | "About 3 months" | "Per year": 98% of tickets opened March-May 2016 |
 | Wording | "linked to" | "caused by": no experiment |
 | Fix sizing | Ranges with stated assumptions | One exact number: false precision |
 
@@ -250,6 +253,8 @@ Change the assumptions in [`reports/what_if_fixes.xlsx`](../reports/what_if_fixe
 | Bootstrap ranges changed slightly between runs | DuckDB returned rows in a different order; now sorted by ticket ID |
 | dbt tried to send usage statistics (blocked) | Turned off in `dbt_project.yml` |
 | New DuckDB version removed `fetchone()` on query results | Switched to `fetchall()` |
+| Fix sizes were first labelled "per year"; the dashboard's monthly line showed almost no tickets after May 2016 | Relabelled as about 3 months; added a month check to the data checks |
+| March 2016 misses about 3 times as often as April-May | Added month as a control; ranking held, but fixes 1 and 2 are now nearly level |
 
 ---
 
@@ -271,6 +276,7 @@ Change the assumptions in [`reports/what_if_fixes.xlsx`](../reports/what_if_fixe
 
 - Links, not proven causes. Ticket difficulty isn't recorded.
 - Real SLA targets unknown; Critical/High excluded.
+- About 3 months of tickets; March differs from April-May for unknown reasons.
 - No staff hours: shows where delays build up, not how many people to hire.
 - Teams and categories are anonymous codes.
 
@@ -296,5 +302,5 @@ flowchart TD
 | Tickets with any of the 3 problems | 57% (holding 87% of misses) |
 | Median hours, met vs missed | 1.4 vs 210 |
 | Missed tickets' time outside Active | 64% |
-| Fix 1 / 2 / 3 central, per year | 687 / 598 / 382 |
+| Fix 1 / 2 / 3 central, over ~3 months | 594 / 563 / 402 |
 | Words to use | "linked to", "range", "pilot next" |
