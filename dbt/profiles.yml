@@ -1,0 +1,7 @@
+service_desk:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../service_desk.duckdb
+      threads: 4

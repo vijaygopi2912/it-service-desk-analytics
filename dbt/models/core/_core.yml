@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fct_incident_events
+    description: "Event history. One row per event, with how long the incident stayed in that state until the next event."
+    columns:
+      - name: incident_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_incidents')
+                field: incident_id
+      - name: hours_in_state
+        description: "Hours from this event to the next one (0 for the last event)."
+        data_tests: [not_null, non_negative]
+      - name: hours_before_resolution
+        description: "The part of hours_in_state that happened before the ticket was resolved. This is the waiting/working time we analyse."
+        data_tests: [not_null, non_negative]
+
+  - name: fct_incidents
+    description: "One row per incident, from its final (Closed) event. The main table for analysis and Power BI."
+    columns:
+      - name: incident_id
+        data_tests: [unique, not_null]
+      - name: met_deadline
+        description: "made_sla on the final event. True = the incident met its target."
+        data_tests: [not_null]
+      - name: missed_deadline
+        description: "1 if the incident missed its target, else 0. Average it to get the missed-deadline rate."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: is_in_scope_priority
+        description: "True for Moderate and Low priority. For Critical and High, made_sla is false even for tickets fixed in under 4 hours, so we analyse them separately."
+      - name: handovers
+        description: "reassignment_count: times the ticket moved to another team or person."
+        data_tests: [not_null, non_negative]
+      - name: handover_band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['0', '1', '2', '3+']
+      - name: hours_to_resolve
+        description: "Hours from opened to resolved. NULL when resolved_at is unknown ('?' in the source)."
+        data_tests: [non_negative]
+      - name: hours_awaiting_user
+        description: "Hours in 'Awaiting User Info' before resolution."
+        data_tests: [not_null, non_negative]
+      - name: waited_over_day_in_new
+        description: "True if the ticket spent more than 24 hours in 'New' before being resolved (slow first pickup)."
+        data_tests: [not_null]
+      - name: hours_active
+        data_tests: [not_null, non_negative]

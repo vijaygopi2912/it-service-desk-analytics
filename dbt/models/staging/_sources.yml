@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: servicenow
+    description: "UCI 'Incident management process enriched event log' (CC BY 4.0). One row per update to an incident."
+    tables:
+      - name: incident_events
+        description: "Raw event log, every column read as text. Unknown values are coded as '?'."
+        meta:
+          external_location: "read_csv('{{ var('raw_events_path') }}', all_varchar = true, header = true)"
