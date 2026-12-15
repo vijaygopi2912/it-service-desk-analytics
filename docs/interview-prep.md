@@ -129,8 +129,8 @@ pilot of fix 1 in a few teams and compare against similar teams.
 ## Power BI
 
 **Q: Did you build a dashboard?**
-The data, DAX measures and a 2-page build guide are in `powerbi/`. I built the visuals myself in
-Power BI Desktop. *(Only say this once you have built it and added the screenshots.)*
+Yes, there is a 2-page dashboard in `powerbi/`, with its data, DAX measures and a build guide.
+*(Rebuild it once with the guide, so you can explain every visual and answer "how did you build it?" honestly.)*
 
 **Q: Name a DAX measure you wrote.**
 `Missed Rate = DIVIDE([Missed Tickets], [Tickets])`. DIVIDE avoids divide-by-zero errors.

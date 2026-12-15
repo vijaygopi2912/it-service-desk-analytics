@@ -110,10 +110,6 @@ From June 2016 each month has fewer than 25 tickets, so ignore the swings in the
 
 ![Dashboard page 2: where time builds up and what to fix](docs/images/powerbi_page2.png)
 
-*This screenshot shows the fix estimates from before month was added as a control, with a "per year"
-title. The current figures are in the "Fix first" table above. To update: open the .pbix,
-Home > Refresh, retitle the chart "... avoided (about 3 months of tickets)", and retake the screenshot.*
-
 ## Repository map
 
 | Folder | What's in it |

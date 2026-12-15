@@ -1,7 +1,7 @@
 # Power BI: build the 2-page dashboard (Windows, Power BI Desktop)
 
 The finished dashboard is `service_desk_dashboard.pbix`. This guide rebuilds it from `powerbi/data/`.
-To refresh the file on another computer, first point its data sources at your copy of `powerbi/data/`.
+To refresh it on another computer, choose **Transform data > Edit parameters** and set `DataFolder` to your copy of `powerbi\data`.
 
 Time needed: about 45-60 minutes the first time.
 
