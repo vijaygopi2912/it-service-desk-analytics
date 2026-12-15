@@ -1,0 +1,188 @@
+dimension,segment,is_in_scope_priority,incidents,missed,missed_rate
+Category,Category 10,True,1,0,0.0000
+Category,Category 13,False,2,2,1.0000
+Category,Category 13,True,27,8,0.2963
+Category,Category 14,True,1,0,0.0000
+Category,Category 17,False,4,4,1.0000
+Category,Category 17,True,11,5,0.4545
+Category,Category 19,False,8,8,1.0000
+Category,Category 19,True,46,22,0.4783
+Category,Category 20,False,1,1,1.0000
+Category,Category 20,True,213,43,0.2019
+Category,Category 21,True,1,0,0.0000
+Category,Category 22,True,11,10,0.9091
+Category,Category 23,False,13,13,1.0000
+Category,Category 23,True,190,89,0.4684
+Category,Category 24,True,137,73,0.5328
+Category,Category 26,False,1,1,1.0000
+Category,Category 26,True,673,208,0.3091
+Category,Category 28,False,3,3,1.0000
+Category,Category 28,True,96,21,0.2188
+Category,Category 29,False,1,1,1.0000
+Category,Category 31,True,5,3,0.6000
+Category,Category 32,False,2,2,1.0000
+Category,Category 32,True,308,90,0.2922
+Category,Category 33,True,5,5,1.0000
+Category,Category 34,True,111,75,0.6757
+Category,Category 35,True,97,9,0.0928
+Category,Category 37,False,5,5,1.0000
+Category,Category 37,True,220,81,0.3682
+Category,Category 38,True,7,2,0.2857
+Category,Category 40,False,1,1,1.0000
+Category,Category 40,True,84,52,0.6190
+Category,Category 42,False,12,11,0.9167
+Category,Category 42,True,696,120,0.1724
+Category,Category 43,True,29,11,0.3793
+Category,Category 44,False,2,2,1.0000
+Category,Category 44,True,56,27,0.4821
+Category,Category 45,False,5,5,1.0000
+Category,Category 45,True,110,88,0.8000
+Category,Category 46,False,30,30,1.0000
+Category,Category 46,True,489,242,0.4949
+Category,Category 47,True,3,2,0.6667
+Category,Category 5,True,2,0,0.0000
+Category,Category 50,True,3,0,0.0000
+Category,Category 51,False,6,6,1.0000
+Category,Category 51,True,108,21,0.1944
+Category,Category 52,True,2,0,0.0000
+Category,Category 53,False,3,3,1.0000
+Category,Category 53,True,491,182,0.3707
+Category,Category 54,True,4,0,0.0000
+Category,Category 55,False,1,1,1.0000
+Category,Category 55,True,27,23,0.8519
+Category,Category 56,True,6,2,0.3333
+Category,Category 57,False,15,15,1.0000
+Category,Category 57,True,200,68,0.3400
+Category,Category 58,True,1,0,0.0000
+Category,Category 59,True,1,0,0.0000
+Category,Category 6,True,1,0,0.0000
+Category,Category 61,False,5,5,1.0000
+Category,Category 61,True,154,71,0.4610
+Category,Category 63,True,3,0,0.0000
+Category,Category 7,True,9,7,0.7778
+Category,Category 8,True,9,5,0.5556
+Category,Category 9,True,231,87,0.3766
+Category,Unknown,True,1,0,0.0000
+Handovers,0,False,46,45,0.9783
+Handovers,0,True,2631,546,0.2075
+Handovers,1,False,40,40,1.0000
+Handovers,1,True,1245,530,0.4257
+Handovers,2,False,17,17,1.0000
+Handovers,2,True,437,257,0.5881
+Handovers,3+,False,17,17,1.0000
+Handovers,3+,True,567,419,0.7390
+Over a day in New,Over a day in New,False,29,29,1.0000
+Over a day in New,Over a day in New,True,1044,714,0.6839
+Over a day in New,Under a day in New,False,91,90,0.9890
+Over a day in New,Under a day in New,True,3836,1038,0.2706
+Priority,1 - Critical,False,49,48,0.9796
+Priority,2 - High,False,71,71,1.0000
+Priority,3 - Moderate,True,4745,1730,0.3646
+Priority,4 - Low,True,135,22,0.1630
+Reopened,Not reopened,False,119,118,0.9916
+Reopened,Not reopened,True,4829,1712,0.3545
+Reopened,Reopened,False,1,1,1.0000
+Reopened,Reopened,True,51,40,0.7843
+Team,Group 10,True,79,58,0.7342
+Team,Group 12,False,2,2,1.0000
+Team,Group 12,True,27,21,0.7778
+Team,Group 13,False,1,1,1.0000
+Team,Group 13,True,6,4,0.6667
+Team,Group 14,False,2,2,1.0000
+Team,Group 14,True,1,1,1.0000
+Team,Group 15,False,5,5,1.0000
+Team,Group 15,True,11,11,1.0000
+Team,Group 17,True,1,1,1.0000
+Team,Group 18,True,1,1,1.0000
+Team,Group 19,True,9,0,0.0000
+Team,Group 2,False,1,1,1.0000
+Team,Group 2,True,2,0,0.0000
+Team,Group 20,False,4,4,1.0000
+Team,Group 20,True,75,39,0.5200
+Team,Group 21,True,12,11,0.9167
+Team,Group 22,False,4,4,1.0000
+Team,Group 22,True,48,26,0.5417
+Team,Group 23,True,164,73,0.4451
+Team,Group 24,False,2,2,1.0000
+Team,Group 24,True,227,73,0.3216
+Team,Group 25,False,2,2,1.0000
+Team,Group 25,True,260,147,0.5654
+Team,Group 26,True,4,3,0.7500
+Team,Group 27,True,106,46,0.4340
+Team,Group 28,False,1,1,1.0000
+Team,Group 28,True,107,56,0.5234
+Team,Group 29,True,42,28,0.6667
+Team,Group 3,False,2,1,0.5000
+Team,Group 3,True,17,14,0.8235
+Team,Group 30,False,2,2,1.0000
+Team,Group 30,True,57,18,0.3158
+Team,Group 31,False,6,6,1.0000
+Team,Group 31,True,28,22,0.7857
+Team,Group 32,True,1,1,1.0000
+Team,Group 33,False,2,2,1.0000
+Team,Group 33,True,36,21,0.5833
+Team,Group 34,True,15,5,0.3333
+Team,Group 35,True,3,3,1.0000
+Team,Group 36,True,1,0,0.0000
+Team,Group 37,False,7,7,1.0000
+Team,Group 37,True,35,23,0.6571
+Team,Group 39,False,4,4,1.0000
+Team,Group 39,True,242,75,0.3099
+Team,Group 43,True,2,0,0.0000
+Team,Group 44,True,2,0,0.0000
+Team,Group 46,False,1,1,1.0000
+Team,Group 46,True,27,5,0.1852
+Team,Group 47,False,1,1,1.0000
+Team,Group 47,True,5,2,0.4000
+Team,Group 48,False,1,1,1.0000
+Team,Group 48,True,32,16,0.5000
+Team,Group 49,True,23,7,0.3043
+Team,Group 5,True,23,11,0.4783
+Team,Group 50,True,15,11,0.7333
+Team,Group 51,False,1,1,1.0000
+Team,Group 51,True,8,3,0.3750
+Team,Group 53,False,3,3,1.0000
+Team,Group 53,True,14,7,0.5000
+Team,Group 54,False,2,2,1.0000
+Team,Group 54,True,29,17,0.5862
+Team,Group 55,False,9,9,1.0000
+Team,Group 55,True,66,23,0.3485
+Team,Group 56,False,3,3,1.0000
+Team,Group 56,True,29,8,0.2759
+Team,Group 57,False,3,3,1.0000
+Team,Group 57,True,65,44,0.6769
+Team,Group 58,True,31,11,0.3548
+Team,Group 59,False,2,2,1.0000
+Team,Group 59,True,11,5,0.4545
+Team,Group 6,True,49,29,0.5918
+Team,Group 60,True,7,1,0.1429
+Team,Group 61,False,1,1,1.0000
+Team,Group 61,True,10,9,0.9000
+Team,Group 62,True,5,1,0.2000
+Team,Group 63,True,2,2,1.0000
+Team,Group 64,True,120,9,0.0750
+Team,Group 65,False,9,9,1.0000
+Team,Group 65,True,70,31,0.4429
+Team,Group 66,False,2,2,1.0000
+Team,Group 66,True,64,43,0.6719
+Team,Group 68,True,12,8,0.6667
+Team,Group 69,False,4,4,1.0000
+Team,Group 69,True,13,1,0.0769
+Team,Group 70,False,13,13,1.0000
+Team,Group 70,True,1829,298,0.1629
+Team,Group 72,False,8,8,1.0000
+Team,Group 72,True,70,37,0.5286
+Team,Group 73,False,3,3,1.0000
+Team,Group 73,True,107,42,0.3925
+Team,Group 74,True,26,13,0.5000
+Team,Group 75,False,1,1,1.0000
+Team,Group 75,True,10,10,1.0000
+Team,Group 76,False,1,1,1.0000
+Team,Group 76,True,44,27,0.6136
+Team,Group 9,True,21,21,1.0000
+Team,Unknown,False,5,5,1.0000
+Team,Unknown,True,422,219,0.5190
+Waited on user,Never waited on user,False,100,99,0.9900
+Waited on user,Never waited on user,True,3820,1014,0.2654
+Waited on user,Waited on user,False,20,20,1.0000
+Waited on user,Waited on user,True,1060,738,0.6962

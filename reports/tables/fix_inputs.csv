@@ -1,0 +1,4 @@
+fix,name,affected_in_sample,affected_full_data,reduction_low,reduction_mid,reduction_high
+handovers,Route tickets to the right team first time,2249,11171,0.13715068816209472,0.1638772273235786,0.190737183345101
+waiting_on_user,Chase missing user information faster,1060,5265,0.27274656331914277,0.3029929614180887,0.3372177792754117
+slow_pickup,Pick up new tickets within a day,1044,5186,0.16733477039591102,0.19650579001230772,0.2290462542455733

@@ -1,0 +1,55 @@
+// DAX measures for the IT service desk dashboard.
+// Create each one in Power BI Desktop: select the table named in the comment,
+// Home > New measure, paste ONE measure (name = expression), press Enter.
+// Every measure follows the metric definitions in docs/metrics.md.
+
+// ---------- table: incidents ----------
+
+Tickets = COUNTROWS ( incidents )
+
+Missed Tickets = SUM ( incidents[missed_deadline] )
+
+// Missed-deadline rate: tickets whose final made_sla is false, divided by all tickets.
+Missed Rate = DIVIDE ( [Missed Tickets], [Tickets] )
+
+Median Hours to Resolve = MEDIAN ( incidents[hours_to_resolve] )
+
+Share With Handover =
+DIVIDE ( CALCULATE ( [Tickets], incidents[handovers] > 0 ), [Tickets] )
+
+Share Waited On User =
+DIVIDE ( CALCULATE ( [Tickets], incidents[ever_awaiting_user] = TRUE () ), [Tickets] )
+
+Share Over A Day In New =
+DIVIDE ( CALCULATE ( [Tickets], incidents[waited_over_day_in_new] = TRUE () ), [Tickets] )
+
+// Baseline: tickets with none of the three problems.
+Missed Rate No Problems =
+CALCULATE (
+    [Missed Rate],
+    incidents[handovers] = 0,
+    incidents[ever_awaiting_user] = FALSE (),
+    incidents[waited_over_day_in_new] = FALSE ()
+)
+
+// Use as a tooltip or table column so small groups are not over-read.
+Small Group Warning =
+IF ( [Tickets] < 30, "Under 30 tickets: read with care", BLANK () )
+
+// ---------- table: state_time ----------
+
+State Hours = SUM ( state_time[total_hours] )
+
+State Hours Share =
+DIVIDE (
+    [State Hours],
+    CALCULATE ( [State Hours], REMOVEFILTERS ( state_time[incident_state] ) )
+)
+
+// ---------- table: fixes ----------
+
+Avoided Low = SUM ( fixes[avoided_low] )
+
+Avoided Central = SUM ( fixes[avoided_central] )
+
+Avoided High = SUM ( fixes[avoided_high] )

@@ -1,0 +1,18 @@
+incident_state,deadline_outcome,is_in_scope_priority,incidents_with_state,total_hours,avg_hours_per_incident_with_state
+Active,Met,False,1,4.8167,4.8167
+Active,Met,True,1686,16313.9000,9.6761
+Active,Missed,False,80,9455.3667,118.1921
+Active,Missed,True,1199,287015.6000,239.3791
+Awaiting Evidence,Missed,True,5,6317.3000,1263.4600
+Awaiting Problem,Met,True,12,421.3833,35.1153
+Awaiting Problem,Missed,False,2,2175.0833,1087.5417
+Awaiting Problem,Missed,True,36,14685.1500,407.9208
+Awaiting User Info,Met,True,322,8668.1833,26.9198
+Awaiting User Info,Missed,False,20,4832.1833,241.6092
+Awaiting User Info,Missed,True,738,226228.5167,306.5427
+Awaiting Vendor,Met,True,6,370.4167,61.7361
+Awaiting Vendor,Missed,True,62,54811.6333,884.0586
+New,Met,True,1952,24150.3833,12.3721
+New,Missed,False,95,5633.4000,59.2989
+New,Missed,True,1316,214773.3500,163.2016
+Unknown,Missed,True,1,144.2167,144.2167

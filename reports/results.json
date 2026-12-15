@@ -1,0 +1,205 @@
+{
+  "incidents_all": 5000,
+  "missed_rate_all": 0.3742,
+  "priority": {
+    "1 - Critical": {
+      "incidents": 49,
+      "missed_rate": 0.9795918367346939
+    },
+    "2 - High": {
+      "incidents": 71,
+      "missed_rate": 1.0
+    },
+    "3 - Moderate": {
+      "incidents": 4745,
+      "missed_rate": 0.36459430979978924
+    },
+    "4 - Low": {
+      "incidents": 135,
+      "missed_rate": 0.16296296296296298
+    }
+  },
+  "incidents_in_scope": 4880,
+  "share_in_scope": 0.976,
+  "missed_in_scope": 1752,
+  "missed_rate_in_scope": 0.3590163934426229,
+  "median_hours_to_resolve_met": 1.4,
+  "median_hours_to_resolve_missed": 209.76666666666668,
+  "raw::Handovers::0": {
+    "incidents": 2631,
+    "missed_rate": 0.20752565564424175,
+    "ci_low": 0.19246162043763507,
+    "ci_high": 0.22344251495242076
+  },
+  "raw::Handovers::1": {
+    "incidents": 1245,
+    "missed_rate": 0.42570281124497994,
+    "ci_low": 0.3985073303985297,
+    "ci_high": 0.45335537107304136
+  },
+  "raw::Handovers::2": {
+    "incidents": 437,
+    "missed_rate": 0.5881006864988558,
+    "ci_low": 0.5413826285374231,
+    "ci_high": 0.633283339146253
+  },
+  "raw::Handovers::3+": {
+    "incidents": 567,
+    "missed_rate": 0.7389770723104057,
+    "ci_low": 0.7013045954824247,
+    "ci_high": 0.7734331724432985
+  },
+  "raw::Reopened::Not reopened": {
+    "incidents": 4829,
+    "missed_rate": 0.35452474632429076,
+    "ci_low": 0.341153053589035,
+    "ci_high": 0.36812770557270946
+  },
+  "raw::Reopened::Reopened": {
+    "incidents": 51,
+    "missed_rate": 0.7843137254901961,
+    "ci_low": 0.6537364041400255,
+    "ci_high": 0.8750606159176724
+  },
+  "raw::Waited on user::Never waited on user": {
+    "incidents": 3820,
+    "missed_rate": 0.26544502617801047,
+    "ci_low": 0.25168288245595344,
+    "ci_high": 0.2796784411506303
+  },
+  "raw::Waited on user::Waited on user": {
+    "incidents": 1060,
+    "missed_rate": 0.6962264150943396,
+    "ci_low": 0.6678737460922896,
+    "ci_high": 0.7231619637409693
+  },
+  "raw::Over a day in New::Over a day in New": {
+    "incidents": 1044,
+    "missed_rate": 0.6839080459770115,
+    "ci_low": 0.6550739727459186,
+    "ci_high": 0.7113936801299062
+  },
+  "raw::Over a day in New::Under a day in New": {
+    "incidents": 3836,
+    "missed_rate": 0.2705943691345151,
+    "ci_low": 0.25677008676297786,
+    "ci_high": 0.28487765602155435
+  },
+  "teams_with_100_plus": 10,
+  "team_rate_range_100_plus": [
+    0.075,
+    0.5653846153846154
+  ],
+  "share_no_team_recorded": 0.08647540983606557,
+  "share_of_missed_hours_by_state": {
+    "Active": 0.35699533729727245,
+    "Awaiting User Info": 0.2813872333548363,
+    "New": 0.26713908416725474,
+    "Awaiting Vendor": 0.06817572818218874,
+    "Awaiting Problem": 0.018265662484934813,
+    "Awaiting Evidence": 0.007857575143330423,
+    "Unknown": 0.0001793793701825098
+  },
+  "share_of_missed_hours_not_active": 0.6430046627027275,
+  "hours_before_resolution_missed_total": 803975.7666666643,
+  "hours_before_resolution_met_total": 49924.26666666647,
+  "model_n": 4880,
+  "model_pseudo_r2": 0.3582209226449091,
+  "bootstrap_reps_used": 300,
+  "adjusted": {
+    "adj_rate_handovers_0": {
+      "estimate": 0.2834918269978017,
+      "ci_low": 0.2653471139625025,
+      "ci_high": 0.30227659944967855
+    },
+    "adj_rate_handovers_1": {
+      "estimate": 0.37485712445366515,
+      "ci_low": 0.35586091625121624,
+      "ci_high": 0.39873339971520194
+    },
+    "adj_rate_handovers_2": {
+      "estimate": 0.44450005313892066,
+      "ci_low": 0.40606978605523064,
+      "ci_high": 0.4891939618031009
+    },
+    "adj_rate_handovers_3+": {
+      "estimate": 0.5501923955083072,
+      "ci_low": 0.5084554797067486,
+      "ci_high": 0.5955623641154877
+    },
+    "adj_rate_ever_awaiting_user_no": {
+      "estimate": 0.2932023485444316,
+      "ci_low": 0.2806026741841162,
+      "ci_high": 0.30784232365811903
+    },
+    "adj_rate_ever_awaiting_user_yes": {
+      "estimate": 0.5782301348547506,
+      "ci_low": 0.5473407460907148,
+      "ci_high": 0.6084652587796059
+    },
+    "adj_rate_waited_over_day_in_new_no": {
+      "estimate": 0.31697704000556376,
+      "ci_low": 0.3011086573351618,
+      "ci_high": 0.33013739284951654
+    },
+    "adj_rate_waited_over_day_in_new_yes": {
+      "estimate": 0.49220437021088004,
+      "ci_low": 0.46728643817605375,
+      "ci_high": 0.5211580089024729
+    },
+    "adj_rate_was_reopened_no": {
+      "estimate": 0.35637091102464313,
+      "ci_low": 0.34234751318777984,
+      "ci_high": 0.3694051218580597
+    },
+    "adj_rate_was_reopened_yes": {
+      "estimate": 0.6339731771693401,
+      "ci_low": 0.49865685709257696,
+      "ci_high": 0.7805112955898376
+    },
+    "fix_handovers_reduction": {
+      "estimate": 0.1638772273235786,
+      "ci_low": 0.13715068816209472,
+      "ci_high": 0.190737183345101
+    },
+    "fix_waiting_on_user_reduction": {
+      "estimate": 0.3029929614180887,
+      "ci_low": 0.27274656331914277,
+      "ci_high": 0.3372177792754117
+    },
+    "fix_slow_pickup_reduction": {
+      "estimate": 0.19650579001230772,
+      "ci_low": 0.16733477039591102,
+      "ci_high": 0.2290462542455733
+    }
+  },
+  "full_data_in_scope_incidents": 24240,
+  "fix_inputs": {
+    "handovers": {
+      "name": "Route tickets to the right team first time",
+      "affected_in_sample": 2249,
+      "affected_full_data": 11171,
+      "reduction_low": 0.13715068816209472,
+      "reduction_mid": 0.1638772273235786,
+      "reduction_high": 0.190737183345101
+    },
+    "waiting_on_user": {
+      "name": "Chase missing user information faster",
+      "affected_in_sample": 1060,
+      "affected_full_data": 5265,
+      "reduction_low": 0.27274656331914277,
+      "reduction_mid": 0.3029929614180887,
+      "reduction_high": 0.3372177792754117
+    },
+    "slow_pickup": {
+      "name": "Pick up new tickets within a day",
+      "affected_in_sample": 1044,
+      "affected_full_data": 5186,
+      "reduction_low": 0.16733477039591102,
+      "reduction_mid": 0.19650579001230772,
+      "reduction_high": 0.2290462542455733
+    }
+  },
+  "share_with_any_problem": 0.5729508196721311,
+  "share_missed_with_any_problem": 0.872716894977169
+}
