@@ -1,7 +1,6 @@
 # Project manual: the whole project in pictures
 
-A study guide. One picture per idea, a few words under it. Questions and answers are in
-[`interview-prep.md`](interview-prep.md); this page doesn't repeat them.
+A study guide. One picture per idea, a few words under it.
 
 This is a personal project on public data, built with AI assistance.
 
@@ -282,7 +281,7 @@ Change the assumptions in [`reports/what_if_fixes.xlsx`](../reports/what_if_fixe
 
 ---
 
-## 18. One-page recap (read this before the interview)
+## 18. One-page recap
 
 ```mermaid
 flowchart TD

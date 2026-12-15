@@ -56,8 +56,7 @@ raw event log (1 row per update)  ->  dbt: clean, model, test  ->  Python: rates
 5. **Size the fixes** (`analysis/build_what_if.py`) into an Excel workbook with live formulas.
 
 Metric definitions: [`docs/metrics.md`](docs/metrics.md). Study guide with diagrams:
-[`docs/project-manual.md`](docs/project-manual.md). Interview Q&A:
-[`docs/interview-prep.md`](docs/interview-prep.md).
+[`docs/project-manual.md`](docs/project-manual.md).
 
 ### dbt in 60 seconds
 
@@ -120,7 +119,7 @@ From June 2016 each month has fewer than 25 tickets, so ignore the swings in the
 | `analysis/` | analysis and what-if scripts |
 | `reports/` | generated tables, `results.json`, data checks, Excel what-if |
 | `powerbi/` | dashboard file, CSVs, DAX, build guide |
-| `docs/` | summary, decisions, metrics, manual, interview prep, charts |
+| `docs/` | summary, decisions, metrics, manual, charts |
 
 ## Limits
 
