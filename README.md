@@ -96,9 +96,15 @@ GitHub Actions runs `dbt build` (all models and tests) on every push.
 
 ## Dashboard
 
-Power BI is built by hand in Power BI Desktop from `powerbi/data/`. Step-by-step guide:
-[`powerbi/README.md`](powerbi/README.md); DAX measures: [`powerbi/measures.dax`](powerbi/measures.dax).
-Screenshots will go here once built.
+Two pages in Power BI, built from `powerbi/data/`:
+[`powerbi/service_desk_dashboard.pbix`](powerbi/service_desk_dashboard.pbix).
+Build guide: [`powerbi/README.md`](powerbi/README.md); DAX measures: [`powerbi/measures.dax`](powerbi/measures.dax).
+
+![Dashboard page 1: where deadlines are missed](docs/images/powerbi_page1.png)
+
+From June 2016 each month has fewer than 25 tickets, so ignore the swings in the monthly line after May.
+
+![Dashboard page 2: where time builds up and what to fix](docs/images/powerbi_page2.png)
 
 ## Repository map
 
@@ -109,7 +115,7 @@ Screenshots will go here once built.
 | `dbt/` | dbt project: models, tests, custom test macro |
 | `analysis/` | analysis and what-if scripts |
 | `reports/` | generated tables, `results.json`, data checks, Excel what-if |
-| `powerbi/` | CSVs, DAX, build guide |
+| `powerbi/` | dashboard file, CSVs, DAX, build guide |
 | `docs/` | summary, decisions, metrics, manual, interview prep, charts |
 
 ## Limits
