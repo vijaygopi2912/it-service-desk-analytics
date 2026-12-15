@@ -10,14 +10,15 @@ explain each decision in your own words.
 > I asked why tickets miss their deadlines. About a third of routine tickets miss. The misses are
 > linked to three things: handovers between teams, waiting on the user, and tickets sitting
 > unpicked for over a day. I modelled it in dbt with tests, checked the gaps hold up when you compare
-> like with like, and sized three fixes. Routing tickets right first time comes first: roughly 400
-> to 1,000 fewer missed deadlines a year, out of about 8,700."
+> like with like, and sized three fixes. Routing right first time and chasing users faster come out
+> about level: each roughly 300 to 900 fewer missed deadlines over three months, out of about 8,700."
 
 ## The data
 
 **Q: What is the dataset?**
 An event log from a ServiceNow instance: one row every time a ticket is updated. 141,712 rows,
-24,918 tickets, about one year (Feb 2016 - Feb 2017). Public on UCI under CC BY 4.0. Teams, people
+24,918 tickets. Dates run from Feb 2016 to Feb 2017, but 98% of tickets were opened March-May 2016,
+so it's really about 3 months of tickets. Public on UCI under CC BY 4.0. Teams, people
 and categories are coded ("Group 70"), and there are no staff hours or client names.
 
 **Q: Why a sample?**
@@ -78,13 +79,13 @@ don't recalculate it.
 
 **Q: Isn't that just "slow tickets are slow"?**
 Partly, which is why I picked events the desk controls (a handover, a wait, a slow pickup) rather
-than total hours. And I adjusted: a logistic regression with priority, team, category and the other
-problems as controls. The gaps shrink but stay big. 3+ handovers vs none goes from +53 points raw to
-+27 adjusted.
+than total hours. And I adjusted: a logistic regression with priority, team, category, month and the
+other problems as controls. The gaps shrink but stay big. 3+ handovers vs none goes from +53 points
+raw to +24 adjusted.
 
 **Q: How do you explain "adjusted" to a manager?**
-"If every ticket had zero handovers but kept everything else the same, the model predicts 28% would
-miss. If every ticket had three or more, 55%." That's a like-for-like comparison.
+"If every ticket had zero handovers but kept everything else the same, the model predicts 29% would
+miss. If every ticket had three or more, 54%." That's a like-for-like comparison.
 
 **Q: How did you show uncertainty?**
 95% ranges on every rate (Wilson intervals), a flag on groups under 30 tickets, and bootstrap ranges
@@ -106,14 +107,14 @@ In tickets that missed, 36% of the time before resolution was in `Active`, 28% w
 ## The recommendation
 
 **Q: What should be fixed first and why?**
-1. Route right first time: 383 to 1,065 fewer misses a year, central 687.
-2. Chase user information faster: 359 to 888, central 598.
-3. Pick up new tickets within a day: 217 to 594, central 382.
-Handovers rank first, though their per-ticket effect is smaller, because 46% of tickets have at
-least one handover.
+1. Route right first time: 327 to 957 fewer misses over the ~3 months, central 594.
+2. Chase user information faster: 331 to 833, central 563.
+3. Pick up new tickets within a day: 229 to 621, central 402.
+1 and 2 are nearly level. Handovers edge ahead, though their per-ticket effect is smaller, because
+46% of tickets have at least one handover. I'd present them as joint first.
 
 **Q: How did you get those numbers?**
-Tickets per year with the problem, times the share a fix would realistically reach (I assumed 25%
+Tickets in the log with the problem, times the share a fix would realistically reach (I assumed 25%
 to 50%), times the drop in miss chance from the model (with its 95% range). Low end uses the low
 values, high end the high ones. It's all in the Excel workbook with live formulas, so anyone can
 change the assumptions.
@@ -137,6 +138,17 @@ Power BI Desktop. *(Only say this once you have built it and added the screensho
 
 ## Curveballs
 
+**Q: Why is March so much worse?**
+Tickets opened in March 2016 missed 59% of the time; April and May about 21%. March also had more
+handovers and slower fixes. The data doesn't say why: maybe a backlog when logging started, or a
+process change. I didn't guess. I added month as a control so it can't pass itself off as a handover
+effect, and I'd ask the business what happened in March.
+
+**Q: Why not "per year"?**
+I first labelled the estimates per year because the dates run to Feb 2017. Then the dashboard's
+monthly line showed almost nothing after May. 98% of tickets were opened March-May 2016, so the
+estimates are per ~3 months. Checking the time coverage early is a lesson I'd keep.
+
 **Q: What would you do differently?**
 Get the SLA definition from the business first instead of inferring it. Check whether the SLA clock
 pauses in `Awaiting User Info`, because that changes how fix 2 should be designed.
@@ -147,4 +159,4 @@ the full data. Anyone can rerun it with `scripts/make_sample.py`.
 
 **Q: What is the `knowledge` flag?**
 UCI says it shows whether a knowledge base document was used. It's strongly linked to missing (odds
-ratio 9.2), probably because harder tickets need an article. I kept it as a control, not a finding.
+ratio 3.9), probably because harder tickets need an article. I kept it as a control, not a finding.

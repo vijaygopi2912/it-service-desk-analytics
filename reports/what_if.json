@@ -1,37 +1,37 @@
 {
   "reach_low": 0.25,
   "reach_high": 0.5,
-  "missed_per_year_now": 8703,
+  "missed_full_log_now": 8703,
   "fixes": [
     {
       "rank": 1,
       "fix": "handovers",
       "name": "Route tickets to the right team first time",
-      "affected_per_year": 11171,
-      "avoided_low": 383,
-      "avoided_central": 687,
-      "avoided_high": 1065,
-      "central_share_of_current_misses": 0.079
+      "affected_full_log": 11171,
+      "avoided_low": 327,
+      "avoided_central": 594,
+      "avoided_high": 957,
+      "central_share_of_current_misses": 0.068
     },
     {
       "rank": 2,
       "fix": "waiting_on_user",
       "name": "Chase missing user information faster",
-      "affected_per_year": 5265,
-      "avoided_low": 359,
-      "avoided_central": 598,
-      "avoided_high": 888,
-      "central_share_of_current_misses": 0.069
+      "affected_full_log": 5265,
+      "avoided_low": 331,
+      "avoided_central": 563,
+      "avoided_high": 833,
+      "central_share_of_current_misses": 0.065
     },
     {
       "rank": 3,
       "fix": "slow_pickup",
       "name": "Pick up new tickets within a day",
-      "affected_per_year": 5186,
-      "avoided_low": 217,
-      "avoided_central": 382,
-      "avoided_high": 594,
-      "central_share_of_current_misses": 0.044
+      "affected_full_log": 5186,
+      "avoided_low": 229,
+      "avoided_central": 402,
+      "avoided_high": 621,
+      "central_share_of_current_misses": 0.046
     }
   ]
 }

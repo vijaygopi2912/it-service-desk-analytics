@@ -57,7 +57,7 @@ Add a page-level filter: **Filters pane > Filters on this page > is_in_scope_pri
 |---|---|---|
 | Stacked bar chart | Y: `incident_state`, X: `State Hours`, Legend: `deadline_outcome` (state_time) | Visual filter `is_in_scope_priority = True`. Title: "Missed tickets lose most time outside Active work" |
 | Table | `assignment_group`, `Tickets`, `Missed Rate`, `Small Group Warning` (incidents) | Filter: `Tickets` is greater than or equal to 30. Conditional formatting > Background color on `Missed Rate` |
-| Clustered bar chart | Y: `name`, X: `Avoided Low`, `Avoided Central`, `Avoided High` (fixes) | Sort by `rank`. Title: "Three fixes, ranked by missed deadlines avoided per year" |
+| Clustered bar chart | Y: `name`, X: `Avoided Low`, `Avoided Central`, `Avoided High` (fixes) | Sort by `rank`. Title: "Three fixes, ranked by missed deadlines avoided (about 3 months of tickets)" |
 | Text box | "Ranges assume a fix reaches 25-50% of affected tickets. Fixes overlap: do not add them up. See reports/what_if_fixes.xlsx." | |
 
 ## Step 5. Check your numbers

@@ -1,4 +1,4 @@
-rank,fix,name,affected_per_year,avoided_low,avoided_central,avoided_high,central_share_of_current_misses
-1,handovers,Route tickets to the right team first time,11171,383,687,1065,0.079
-2,waiting_on_user,Chase missing user information faster,5265,359,598,888,0.069
-3,slow_pickup,Pick up new tickets within a day,5186,217,382,594,0.044
+rank,fix,name,affected_full_log,avoided_low,avoided_central,avoided_high,central_share_of_current_misses
+1,handovers,Route tickets to the right team first time,11171,327,594,957,0.068
+2,waiting_on_user,Chase missing user information faster,5265,331,563,833,0.065
+3,slow_pickup,Pick up new tickets within a day,5186,229,402,621,0.046

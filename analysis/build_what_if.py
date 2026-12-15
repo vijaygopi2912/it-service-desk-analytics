@@ -1,8 +1,9 @@
 """Build the what-if workbook (reports/what_if_fixes.xlsx) with LIVE Excel formulas,
 plus the same numbers in reports/what_if.json and a chart.
 
-Missed deadlines avoided per year, for each fix =
-    tickets per year with the problem
+Missed deadlines avoided over the period the full log covers, for each fix =
+    tickets in the full log with the problem
+    (24,240 in-scope tickets; 98% were opened March-May 2016, so this is about 3 months, not a year)
   x share of those tickets the fix actually reaches   (an ASSUMPTION, editable in yellow cells)
   x drop in miss probability when the problem is gone (from the adjusted model, with a 95% range)
 
@@ -36,25 +37,25 @@ BOLD = Font(bold=True)
 wb = Workbook()
 ws = wb.active
 ws.title = "What-if"
-ws["A1"] = "What-if: missed deadlines avoided per year by each fix"
+ws["A1"] = "What-if: missed deadlines avoided by each fix, over the full log (about 3 months of tickets, March-May 2016)"
 ws["A1"].font = Font(bold=True, size=14)
 ws["A2"] = ("Yellow cells are assumptions you can change. Everything else is a formula. "
             "Fixes overlap, so do not add the rows together.")
 top = [
-    (4, "Tickets per year in scope (Moderate + Low, full data)", res["full_data_in_scope_incidents"], "#,##0"),
+    (4, "Tickets in scope in the full log (Moderate + Low; about 3 months)", res["full_data_in_scope_incidents"], "#,##0"),
     (5, "Sample tickets in scope", res["incidents_in_scope"], "#,##0"),
-    (6, "Scale factor (sample to full year)", "=C4/C5", "0.00"),
+    (6, "Scale factor (sample to full log)", "=C4/C5", "0.00"),
     (7, "Missed-deadline rate in sample (in scope)", res["missed_rate_in_scope"], "0.0%"),
-    (8, "Missed deadlines per year now (estimated)", "=ROUND(C4*C7,0)", "#,##0"),
+    (8, "Missed deadlines in the full log now (estimated)", "=ROUND(C4*C7,0)", "#,##0"),
 ]
 for row, label, value, fmt in top:
     ws.cell(row, 2, label)
     ws.cell(row, 3, value).number_format = fmt
 
-headers = ["Rank", "Fix", "Affected tickets in sample", "Affected tickets per year",
+headers = ["Rank", "Fix", "Affected tickets in sample", "Affected tickets in full log",
            "Reach: low (assumption)", "Reach: high (assumption)",
            "Drop in miss chance: low", "Drop in miss chance: central", "Drop in miss chance: high",
-           "Avoided per year: low", "Avoided per year: central", "Avoided per year: high",
+           "Avoided: low", "Avoided: central", "Avoided: high",
            "Central as % of current misses"]
 HR = 10
 for c, h in enumerate(headers, start=1):
@@ -79,12 +80,12 @@ for i, r in enumerate(fx.itertuples(), start=HR + 1):
     for col in (5, 6, 7, 8, 9, 13):
         ws.cell(i, col).number_format = "0.0%"
     # identical arithmetic in Python, for the docs and the chart
-    per_year = round(r.affected_in_sample * res["full_data_in_scope_incidents"] / res["incidents_in_scope"])
+    in_full_log = round(r.affected_in_sample * res["full_data_in_scope_incidents"] / res["incidents_in_scope"])
     python_rows.append({
-        "fix": r.fix, "name": r.name, "affected_per_year": per_year,
-        "avoided_low": round(per_year * REACH_LOW * r.reduction_low),
-        "avoided_central": round(per_year * (REACH_LOW + REACH_HIGH) / 2 * r.reduction_mid),
-        "avoided_high": round(per_year * REACH_HIGH * r.reduction_high),
+        "fix": r.fix, "name": r.name, "affected_full_log": in_full_log,
+        "avoided_low": round(in_full_log * REACH_LOW * r.reduction_low),
+        "avoided_central": round(in_full_log * (REACH_LOW + REACH_HIGH) / 2 * r.reduction_mid),
+        "avoided_high": round(in_full_log * REACH_HIGH * r.reduction_high),
     })
 last = HR + len(fx)
 for i in range(HR + 1, last + 1):
@@ -112,12 +113,12 @@ wb.save(ROOT / "reports" / "what_if_fixes.xlsx")
 
 out = pd.DataFrame(python_rows).sort_values("avoided_central", ascending=False)
 out.insert(0, "rank", range(1, len(out) + 1))
-missed_per_year = round(res["full_data_in_scope_incidents"] * res["missed_rate_in_scope"])
-out["central_share_of_current_misses"] = (out["avoided_central"] / missed_per_year).round(3)
-summary = {"reach_low": REACH_LOW, "reach_high": REACH_HIGH, "missed_per_year_now": missed_per_year,
+missed_full_log = round(res["full_data_in_scope_incidents"] * res["missed_rate_in_scope"])
+out["central_share_of_current_misses"] = (out["avoided_central"] / missed_full_log).round(3)
+summary = {"reach_low": REACH_LOW, "reach_high": REACH_HIGH, "missed_full_log_now": missed_full_log,
            "fixes": out.to_dict("records")}
 (ROOT / "reports" / "what_if.json").write_text(json.dumps(summary, indent=2))
-print(out.to_string(index=False), f"\nmissed per year now: {missed_per_year}")
+print(out.to_string(index=False), f"\nmissed in full log now: {missed_full_log}")
 
 # chart: range per fix
 fig, ax = plt.subplots(figsize=(9, 3.4))
@@ -130,8 +131,8 @@ for y, r in enumerate(o.itertuples()):
 ax.set_yticks(range(len(o)), [f"{r.rank}. {r.name}" for r in o.itertuples()])
 ax.set_xlim(0, out["avoided_high"].max() * 1.7)
 ax.spines[["top", "right"]].set_visible(False)
-ax.set_title("Each fix could avoid a few hundred missed deadlines a year", loc="left", fontweight="bold")
-ax.set_xlabel(f"Missed deadlines avoided per year, out of about {missed_per_year:,} now (fixes overlap: do not add)",
+ax.set_title("Each fix could avoid a few hundred missed deadlines in about 3 months", loc="left", fontweight="bold")
+ax.set_xlabel(f"Missed deadlines avoided over the ~3-month log, out of about {missed_full_log:,} (fixes overlap: do not add)",
               color="#666666")
 fig.tight_layout()
 fig.savefig(ROOT / "docs" / "images" / "fix_ranges.png", dpi=150)
