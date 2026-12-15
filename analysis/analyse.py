@@ -110,7 +110,7 @@ def main() -> None:
     res["incidents_all"] = len(inc)
     res["missed_rate_all"] = inc["missed_deadline"].mean()
     pr = rate_table(inc, "priority", "Priority")
-    pr.to_csv(TABLES / "missed_by_priority.csv", index=False)
+    pr.round(6).to_csv(TABLES / "missed_by_priority.csv", index=False)
     res["priority"] = pr.set_index("segment")[["incidents", "missed_rate"]].to_dict("index")
 
     # ---------- in-scope tickets ----------
@@ -135,7 +135,7 @@ def main() -> None:
         rate_table(d, "category", "Category"),
         rate_table(d, "assignment_group", "Team"),
     ])
-    raw.to_csv(TABLES / "missed_by_driver_in_scope.csv", index=False)
+    raw.round(6).to_csv(TABLES / "missed_by_driver_in_scope.csv", index=False)
     for _, r in raw[raw["dimension"].isin(["Handovers", "Reopened", "Waited on user", "Over a day in New"])].iterrows():
         res[f"raw::{r['dimension']}::{r['segment']}"] = {
             "incidents": int(r["incidents"]), "missed_rate": r["missed_rate"],
@@ -153,7 +153,7 @@ def main() -> None:
     piv["share_of_missed_hours"] = piv["Missed"] / piv["Missed"].sum()
     piv["share_of_met_hours"] = piv["Met"] / piv["Met"].sum()
     piv = piv.sort_values("Missed", ascending=False)
-    piv.to_csv(TABLES / "waiting_hours_by_state.csv")
+    piv.round(6).to_csv(TABLES / "waiting_hours_by_state.csv")
     res["share_of_missed_hours_by_state"] = piv["share_of_missed_hours"].to_dict()
     res["share_of_missed_hours_not_active"] = 1 - piv.loc["Active", "share_of_missed_hours"]
     res["hours_before_resolution_missed_total"] = piv["Missed"].sum()
@@ -165,7 +165,7 @@ def main() -> None:
     res["model_pseudo_r2"] = m.prsquared
     ors = pd.DataFrame({"odds_ratio": np.exp(m.params), "ci_low": np.exp(m.conf_int()[0]),
                         "ci_high": np.exp(m.conf_int()[1]), "p_value": m.pvalues})
-    ors.to_csv(TABLES / "model_odds_ratios.csv", index_label="term")
+    ors.round(6).to_csv(TABLES / "model_odds_ratios.csv", index_label="term")
 
     point = model_effects(m, d)
     rng = np.random.default_rng(SEED)
@@ -179,7 +179,7 @@ def main() -> None:
     boots = pd.DataFrame(boots)
     eff = pd.DataFrame({"estimate": pd.Series(point),
                         "ci_low": boots.quantile(0.025), "ci_high": boots.quantile(0.975)})
-    eff.to_csv(TABLES / "adjusted_effects.csv", index_label="measure")
+    eff.round(6).to_csv(TABLES / "adjusted_effects.csv", index_label="measure")
     res["bootstrap_reps_used"] = len(boots)
     res["adjusted"] = eff.to_dict("index")
 
@@ -196,7 +196,7 @@ def main() -> None:
                       "affected_full_data": round(affected * scale),
                       "reduction_low": e["ci_low"], "reduction_mid": e["estimate"], "reduction_high": e["ci_high"]})
     fx = pd.DataFrame(fixes)
-    fx.to_csv(TABLES / "fix_inputs.csv", index=False)
+    fx.round(6).to_csv(TABLES / "fix_inputs.csv", index=False)
     res["full_data_in_scope_incidents"] = full_in_scope
     res["fix_inputs"] = fx.set_index("fix").to_dict("index")
 
@@ -205,9 +205,22 @@ def main() -> None:
     res["share_with_any_problem"] = flags.any(axis=1).mean()
     res["share_missed_with_any_problem"] = flags[d["missed_deadline"] == 1].any(axis=1).mean()
 
-    (ROOT / "reports" / "results.json").write_text(json.dumps(res, indent=2, default=float))
+    (ROOT / "reports" / "results.json").write_text(json.dumps(rounded(res), indent=2))
     charts(d, pr, raw, piv, eff)
     print(json.dumps({k: v for k, v in res.items() if not isinstance(v, dict)}, indent=2, default=float))
+
+
+def rounded(obj):
+    """Round to 6 decimals so reruns give identical files (sums in DuckDB can differ in the last digit)."""
+    if isinstance(obj, dict):
+        return {k: rounded(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [rounded(v) for v in obj]
+    if isinstance(obj, (float, np.floating)):
+        return round(float(obj), 6)
+    if isinstance(obj, np.integer):
+        return int(obj)
+    return obj
 
 
 def pct(x: float) -> str:
