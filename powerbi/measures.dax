@@ -53,3 +53,103 @@ Avoided Low = SUM ( fixes[avoided_low] )
 Avoided Central = SUM ( fixes[avoided_central] )
 
 Avoided High = SUM ( fixes[avoided_high] )
+
+// ---------- dashboard text and tools (table: incidents) ----------
+
+Health Headline =
+"About " & FORMAT ( [Missed Rate] * 100, "0" ) & " in 100 tickets miss their deadline"
+
+Handed Over Tickets = CALCULATE ( [Tickets], incidents[handovers] > 0 )
+
+Waited On User Tickets = CALCULATE ( [Tickets], incidents[ever_awaiting_user] = TRUE () )
+
+Slow Pickup Tickets = CALCULATE ( [Tickets], incidents[waited_over_day_in_new] = TRUE () )
+
+Handed Over Text = FORMAT ( [Share With Handover], "0%" ) & " of tickets"
+
+Waited Text = FORMAT ( [Share Waited On User], "0%" ) & " of tickets"
+
+Slow Pickup Text = FORMAT ( [Share Over A Day In New], "0%" ) & " of tickets"
+
+Missed Text = FORMAT ( [Missed Rate], "0%" ) & " of tickets"
+
+Median Text = "Half are solved within " & FORMAT ( [Median Hours to Resolve], "0.0" ) & " hours"
+
+No Problem Text = "Tickets with none of the three problems miss " & FORMAT ( [Missed Rate No Problems], "0%" )
+
+Waiting Share Of Time =
+CALCULATE ( [State Hours Share], state_time[incident_state] <> "Active" )
+
+Teams With 30 Tickets =
+COUNTROWS ( FILTER ( VALUES ( incidents[assignment_group] ), [Tickets] >= 30 ) )
+
+Worst Team Text =
+VAR Big = FILTER ( ADDCOLUMNS ( VALUES ( incidents[assignment_group] ), "@rate", [Missed Rate], "@n", [Tickets] ), [@n] >= 30 )
+VAR Worst = TOPN ( 1, Big, [@rate], DESC )
+RETURN MAXX ( Worst, incidents[assignment_group] ) & " misses most: " & FORMAT ( MAXX ( Worst, [@rate] ), "0%" )
+
+// ---------- fix planner (table: fixes) ----------
+// The published range used a reach of 25%, 37.5% and 50%. These scale each figure to the reach you choose.
+
+Chosen Reach =
+SWITCH (
+    SELECTEDVALUE ( fixes[rank] ),
+    1, SELECTEDVALUE ( reach_handovers[reach], 0.375 ),
+    2, SELECTEDVALUE ( reach_waiting[reach], 0.375 ),
+    3, SELECTEDVALUE ( reach_pickup[reach], 0.375 )
+)
+
+Plan Low = SUMX ( fixes, fixes[avoided_low] * [Chosen Reach] / 0.25 )
+
+Plan Middle = SUMX ( fixes, fixes[avoided_central] * [Chosen Reach] / 0.375 )
+
+Plan High = SUMX ( fixes, fixes[avoided_high] * [Chosen Reach] / 0.5 )
+
+Plan Share Of Misses = SUMX ( fixes, fixes[central_share_of_current_misses] * [Chosen Reach] / 0.375 )
+
+Fix 1 Avoided = CALCULATE ( [Plan Middle], fixes[rank] = 1 )
+
+Fix 2 Avoided = CALCULATE ( [Plan Middle], fixes[rank] = 2 )
+
+Fix 3 Avoided = CALCULATE ( [Plan Middle], fixes[rank] = 3 )
+
+Fix 1 Range = FORMAT ( CALCULATE ( [Plan Low], fixes[rank] = 1 ), "#,0" ) & " to " & FORMAT ( CALCULATE ( [Plan High], fixes[rank] = 1 ), "#,0" )
+
+Fix 2 Range = FORMAT ( CALCULATE ( [Plan Low], fixes[rank] = 2 ), "#,0" ) & " to " & FORMAT ( CALCULATE ( [Plan High], fixes[rank] = 2 ), "#,0" )
+
+Fix 3 Range = FORMAT ( CALCULATE ( [Plan Low], fixes[rank] = 3 ), "#,0" ) & " to " & FORMAT ( CALCULATE ( [Plan High], fixes[rank] = 3 ), "#,0" )
+
+Best Fix Text =
+VAR Best = TOPN ( 1, ADDCOLUMNS ( ALL ( fixes ), "@n", [Plan Middle] ), [@n], DESC, fixes[rank], ASC )
+RETURN "Start here: " & MAXX ( Best, fixes[name] ) & ", about " & FORMAT ( MAXX ( Best, [@n] ), "#,0" ) & " fewer misses"
+
+Range Label = "Range:"
+
+// ---------- time in each stage, from the ticket list so every filter works (table: incidents) ----------
+
+Stage Hours =
+SWITCH (
+    SELECTEDVALUE ( stage[stage] ),
+    "Waiting for pick-up", SUM ( incidents[hours_new] ),
+    "Being worked on", SUM ( incidents[hours_active] ),
+    "Waiting on the user", SUM ( incidents[hours_awaiting_user] ),
+    "Waiting on others", SUM ( incidents[hours_awaiting_other] ),
+    SUM ( incidents[hours_new] ) + SUM ( incidents[hours_active] ) + SUM ( incidents[hours_awaiting_user] ) + SUM ( incidents[hours_awaiting_other] )
+)
+
+Average Stage Hours = DIVIDE ( [Stage Hours], [Tickets] )
+
+Time Headline =
+VAR Working = SUM ( incidents[hours_active] )
+RETURN "Tickets spend " & FORMAT ( 1 - DIVIDE ( Working, [Stage Hours] ), "0%" ) & " of their time waiting, not being worked on"
+
+Tickets Text = FORMAT ( [Tickets], "#,0" ) & " tickets in view"
+
+// ---------- visual filters: keep only rows where the value is 1 ----------
+
+// Hides groups too small to read: under 30 tickets, or under 2% when few tickets are in view.
+Enough Tickets =
+IF ( [Tickets] >= MIN ( 30, 0.02 * CALCULATE ( [Tickets], ALLSELECTED ( incidents ) ) ), 1, 0 )
+
+Big Category =
+IF ( [Tickets] >= 0.06 * CALCULATE ( [Tickets], ALLSELECTED ( incidents ) ), 1, 0 )

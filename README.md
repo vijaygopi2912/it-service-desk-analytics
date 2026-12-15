@@ -99,15 +99,19 @@ GitHub Actions runs `dbt build` (all models and tests) on every push.
 
 ## Dashboard
 
-Two pages in Power BI, built from `powerbi/data/`:
-[`powerbi/service_desk_dashboard.pbix`](powerbi/service_desk_dashboard.pbix).
-Build guide: [`powerbi/README.md`](powerbi/README.md); DAX measures: [`powerbi/measures.dax`](powerbi/measures.dax).
+Three pages in Power BI: [`powerbi/service_desk_dashboard.pbix`](powerbi/service_desk_dashboard.pbix). How to use it: [`powerbi/README.md`](powerbi/README.md). Measures: [`powerbi/measures.dax`](powerbi/measures.dax).
 
-![Dashboard page 1: where deadlines are missed](docs/images/powerbi_page1.png)
+**Deadline health.** How many tickets miss, and what those tickets have in common. Filter by priority, handovers, waiting, pick-up time, outcome and team.
 
-From June 2016 each month has fewer than 25 tickets, so ignore the swings in the monthly line after May.
+![Deadline health page](docs/images/powerbi_page1.png)
 
-![Dashboard page 2: where time builds up and what to fix](docs/images/powerbi_page2.png)
+**Where time goes.** Which stage uses the hours, and which teams miss most. The same filters, or click a team's dot.
+
+![Where time goes page](docs/images/powerbi_page2.png)
+
+**Fix planner.** How many missed deadlines each of three fixes could avoid. Click how much of its tickets each fix will reach, from 10% to 75%.
+
+![Fix planner page](docs/images/powerbi_page3.png)
 
 ## Repository map
 
@@ -118,7 +122,7 @@ From June 2016 each month has fewer than 25 tickets, so ignore the swings in the
 | `dbt/` | dbt project: models, tests, custom test macro |
 | `analysis/` | analysis and what-if scripts |
 | `reports/` | generated tables, `results.json`, data checks, Excel what-if |
-| `powerbi/` | dashboard file, CSVs, DAX, build guide |
+| `powerbi/` | dashboard file, CSVs, DAX, guide |
 | `docs/` | summary, decisions, metrics, manual, charts |
 
 ## Limits
